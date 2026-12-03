@@ -63,7 +63,8 @@ header {
     background: var(--accent-glow);
 }
 
-.lang-en-text, .lang-ua-text {
+.lang-en-text,
+.lang-ua-text {
     opacity: 0.4;
     transition: opacity 0.2s ease, color 0.2s ease;
 }
@@ -140,10 +141,16 @@ body.lang-ua .lang-ua-text {
     margin-bottom: 15px;
 }
 
+.experience-item:last-child {
+    margin-bottom: 0;
+}
+
 .exp-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
 .exp-header h3 {
@@ -155,12 +162,13 @@ body.lang-ua .lang-ua-text {
 .exp-date {
     font-size: 0.85rem;
     color: var(--text-muted);
+    white-space: nowrap;
 }
 
 .exp-company {
     font-size: 0.9rem;
     color: var(--accent-blue);
-    margin-bottom: 8px;
+    margin: 4px 0 8px 0;
     transition: color 0.3s ease;
 }
 
@@ -185,15 +193,18 @@ li {
     .grid-2 {
         grid-template-columns: 1fr;
     }
+
     header {
         flex-direction: column;
         align-items: flex-start;
         padding-top: 60px;
     }
+
     .lang-btn {
         top: 15px;
         right: 15px;
     }
+
     .header-contacts {
         padding-right: 0;
     }
@@ -207,10 +218,159 @@ li {
 }
 
 .tags span {
-    background: rgba(56, 189, 248, 0.1);
+    background: var(--accent-glow);
     border: 1px solid var(--border-color);
     color: var(--text-main);
     padding: 6px 12px;
     border-radius: 8px;
     font-size: 0.85rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* =========================================
+   PRINT / ATS EXPORT STYLES (@media print)
+   ========================================= */
+@media print {
+    @page {
+        margin: 12mm 14mm;
+        size: A4;
+    }
+
+    body,
+    body.lang-en,
+    body.lang-ua {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10.5pt;
+        line-height: 1.42;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Приховуємо елементи для скріну та навігації */
+    .lang-btn,
+    .header-profile > div:first-child {
+        display: none !important;
+    }
+
+    header {
+        background: #ffffff !important;
+        border: none !important;
+        border-bottom: 2px solid #111827 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 0 0 10px 0 !important;
+        margin-bottom: 12px !important;
+        gap: 10px !important;
+    }
+
+    .hero-title h1 {
+        color: #111827 !important;
+        font-size: 20pt !important;
+        margin-bottom: 2px !important;
+    }
+
+    .subtitle {
+        color: #374151 !important;
+        font-size: 11pt !important;
+        font-weight: 600 !important;
+        text-shadow: none !important;
+    }
+
+    .header-contacts {
+        padding-right: 0 !important;
+        gap: 3px !important;
+        font-size: 9pt !important;
+    }
+
+    .header-contacts,
+    .header-contacts a {
+        color: #1f2937 !important;
+        text-decoration: none !important;
+        text-shadow: none !important;
+    }
+
+    section.card {
+        background: #ffffff !important;
+        border: none !important;
+        border-bottom: 1px solid #d1d5db !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 8px 0 !important;
+        margin-bottom: 8px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    section.card:last-of-type {
+        border-bottom: none !important;
+    }
+
+    .card h2 {
+        color: #111827 !important;
+        font-size: 11.5pt !important;
+        margin-bottom: 6px !important;
+        padding-bottom: 4px !important;
+        border-bottom: 1px solid #e5e7eb !important;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        text-shadow: none !important;
+    }
+
+    h3,
+    .exp-company,
+    .exp-date,
+    .card p,
+    ul,
+    li {
+        color: #111827 !important;
+        text-shadow: none !important;
+    }
+
+    .exp-company {
+        font-weight: 600;
+        color: #374151 !important;
+    }
+
+    .experience-item,
+    ul li {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    li {
+        margin-bottom: 4px !important;
+        line-height: 1.38 !important;
+    }
+
+    .grid-2 {
+        display: block !important;
+    }
+
+    .tags {
+        display: block !important;
+        margin-top: 6px !important;
+    }
+
+    .tags span {
+        display: inline-block !important;
+        background: #f3f4f6 !important;
+        color: #111827 !important;
+        border: 1px solid #d1d5db !important;
+        border-radius: 4px !important;
+        padding: 2px 7px !important;
+        margin: 0 4px 4px 0 !important;
+        font-size: 8.5pt !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
 }
